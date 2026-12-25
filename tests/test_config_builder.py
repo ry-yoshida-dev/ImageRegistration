@@ -59,5 +59,5 @@ def test_registrator_builder_raises_when_method_key_is_missing() -> None:
     """The builder should fail fast when the method key is absent."""
     cfg = OmegaConf.create({})
 
-    with pytest.raises(ValueError, match="Configuration key"):
+    with pytest.raises(KeyError, match="Configuration key"):
         _ = RegistratorBuilder.from_config(cfg).resolve_method()
