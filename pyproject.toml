@@ -22,10 +22,10 @@ classifiers = [
 dependencies = [
     "numpy",
     "opencv-contrib-python",
-    "projective @ git+https://github.com/ry-yoshida-dev/Projective.git",
-    "opencv-keypoint @ git+https://github.com/ry-yoshida-dev/OpenCVKeypoint.git",
-    "opencv-utility @ git+https://github.com/ry-yoshida-dev/OpenCVUtility.git",
-    "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git"
+    "projective @ git+https://github.com/ry-yoshida-dev/Projective.git@auto-refactoring",
+    "opencv-keypoint @ git+https://github.com/ry-yoshida-dev/OpenCVKeypoint.git@main",
+    "opencv-utility @ git+https://github.com/ry-yoshida-dev/OpenCVUtility.git@main",
+    "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@main"
 ]
 
 [project.urls]
