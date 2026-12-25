@@ -455,7 +455,7 @@ wheels = [
 [[package]]
 name = "opencv-keypoint"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git?rev=auto-refactoring#aebcd48d9ae527e8bb9fa4c64bdc6bc906fd7ad3" }
+source = { git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git?rev=auto-refactoring#934178b807d4e24becea4b0818c00c00b81583e9" }
 dependencies = [
     { name = "numpy" },
     { name = "opencv-contrib-python" },
