@@ -106,7 +106,7 @@ wheels = [
 [[package]]
 name = "dataclass-initializer"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git#098d2020553ee63033df2eb523317ad6cd03c73c" }
+source = { git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git?rev=main#098d2020553ee63033df2eb523317ad6cd03c73c" }
 dependencies = [
     { name = "omegaconf" },
 ]
@@ -114,7 +114,7 @@ dependencies = [
 [[package]]
 name = "dictconfig-handler"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/DictConfigHandler.git?rev=main#96b0b584648362812e3e9eb847f93c3fbbb1a67f" }
+source = { git = "https://github.com/ry-yoshida-dev/DictConfigHandler.git?rev=auto-refactoring#0b661d8f2857c9e0e6c9e14d9a427c8aa6239cf4" }
 dependencies = [
     { name = "dataclass-initializer" },
     { name = "omegaconf" },
@@ -143,10 +143,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "dictconfig-handler", git = "https://github.com/ry-yoshida-dev/DictConfigHandler.git?rev=main" },
+    { name = "dictconfig-handler", git = "https://github.com/ry-yoshida-dev/DictConfigHandler.git?rev=auto-refactoring" },
     { name = "numpy" },
     { name = "opencv-contrib-python" },
-    { name = "opencv-keypoint", git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git?rev=main" },
+    { name = "opencv-keypoint", git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git?rev=auto-refactoring" },
     { name = "opencv-utility", git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=main" },
     { name = "projective", git = "https://github.com/ry-yoshida-dev/Projective.git?rev=auto-refactoring" },
 ]
@@ -455,7 +455,7 @@ wheels = [
 [[package]]
 name = "opencv-keypoint"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git?rev=main#188586cc875e9a14890fd2a9af4846465c937d16" }
+source = { git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git?rev=auto-refactoring#aebcd48d9ae527e8bb9fa4c64bdc6bc906fd7ad3" }
 dependencies = [
     { name = "numpy" },
     { name = "opencv-contrib-python" },
@@ -466,7 +466,7 @@ dependencies = [
 [[package]]
 name = "opencv-utility"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git#3babcda582948d2f64ad6b973c4ab8bb9fbaedc6" }
+source = { git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=main#3babcda582948d2f64ad6b973c4ab8bb9fbaedc6" }
 dependencies = [
     { name = "opencv-contrib-python" },
 ]
