@@ -7,8 +7,16 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-10-31T14:08:29.743319Z"
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
+
+[[package]]
+name = "array-type"
+version = "0.1.0"
+source = { git = "https://github.com/ry-yoshida-dev/ArrayType.git?rev=main#9000dfb88da405c2bff976895afdfff6a76096b4" }
+dependencies = [
+    { name = "numpy" },
+]
 
 [[package]]
 name = "ast-serialize"
@@ -98,7 +106,7 @@ wheels = [
 [[package]]
 name = "dataclass-initializer"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git#381bc76cc354b267e3cf0ce5e132a7d573cf364a" }
+source = { git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git#098d2020553ee63033df2eb523317ad6cd03c73c" }
 dependencies = [
     { name = "omegaconf" },
 ]
@@ -106,7 +114,7 @@ dependencies = [
 [[package]]
 name = "dictconfig-handler"
 version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/DictConfigHandler.git#c4ca83347a870ce5870cb7b6b0e767abe716f26f" }
+source = { git = "https://github.com/ry-yoshida-dev/DictConfigHandler.git?rev=main#96b0b584648362812e3e9eb847f93c3fbbb1a67f" }
 dependencies = [
     { name = "dataclass-initializer" },
     { name = "omegaconf" },
@@ -135,12 +143,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "dictconfig-handler", git = "https://github.com/ry-yoshida-dev/DictConfigHandler.git" },
+    { name = "dictconfig-handler", git = "https://github.com/ry-yoshida-dev/DictConfigHandler.git?rev=main" },
     { name = "numpy" },
     { name = "opencv-contrib-python" },
-    { name = "opencv-keypoint", git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git" },
-    { name = "opencv-utility", git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git" },
-    { name = "projective", git = "https://github.com/ry-yoshida-dev/Projective.git" },
+    { name = "opencv-keypoint", git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git?rev=main" },
+    { name = "opencv-utility", git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git?rev=main" },
+    { name = "projective", git = "https://github.com/ry-yoshida-dev/Projective.git?rev=auto-refactoring" },
 ]
 
 [package.metadata.requires-dev]
@@ -447,11 +455,12 @@ wheels = [
 [[package]]
 name = "opencv-keypoint"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git#164aa287a0262e09a98c16b95d14cb776a27aa0e" }
+source = { git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git?rev=main#188586cc875e9a14890fd2a9af4846465c937d16" }
 dependencies = [
     { name = "numpy" },
     { name = "opencv-contrib-python" },
     { name = "opencv-utility" },
+    { name = "typing-extensions" },
 ]
 
 [[package]]
@@ -492,8 +501,9 @@ wheels = [
 [[package]]
 name = "projective"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/Projective.git#2b8dd48cdf5c3f03f50397c3fe47fc886922d7c7" }
+source = { git = "https://github.com/ry-yoshida-dev/Projective.git?rev=auto-refactoring#5d2681c4f8791c2ed3174f6ee8680d6f4dde17a9" }
 dependencies = [
+    { name = "array-type" },
     { name = "numpy" },
     { name = "opencv-contrib-python" },
     { name = "opencv-utility" },
