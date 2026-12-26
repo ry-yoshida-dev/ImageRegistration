@@ -7,8 +7,28 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-10-31T14:08:29.743319Z"
+exclude-newer = "2026-12-19T12:36:42.129086Z"
 exclude-newer-span = "P7D"
+
+[options.exclude-newer-package]
+dataclass-initializer = false
+dictconfig-handler = false
+opencv-utility = false
+array-type = false
+opencv-keypoint = false
+projective = false
+
+[[package]]
+name = "array-type"
+version = "0.1.0"
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/ArrayType/releases/download/v0.1.0/array_type-0.1.0.tar.gz", hash = "sha256:9bc450039ef8919037d5f1b4e0645434271653b32ed7a3f474f7de0b56561a71" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/ArrayType/releases/download/v0.1.0/array_type-0.1.0-py3-none-any.whl", hash = "sha256:c26839c63ac8108cb09531525bc6a685ef40fd974cc09f660a2e93e221598416" },
+]
 
 [[package]]
 name = "ast-serialize"
@@ -97,19 +117,27 @@ wheels = [
 
 [[package]]
 name = "dataclass-initializer"
-version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/DataclassInitializer.git#381bc76cc354b267e3cf0ce5e132a7d573cf364a" }
+version = "0.2.0"
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "omegaconf" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/DataclassInitializer/releases/download/v0.2.0/dataclass_initializer-0.2.0.tar.gz", hash = "sha256:e471548483a072163c7c70720b8d772d0e9f2d0b645a64b6333183fc1ac8ccb8" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/DataclassInitializer/releases/download/v0.2.0/dataclass_initializer-0.2.0-py3-none-any.whl", hash = "sha256:d241c87261b79e8d8381783d80c3af28aee506b7b3444673f8908ec7ce5fa90e" },
 ]
 
 [[package]]
 name = "dictconfig-handler"
-version = "0.1.0"
-source = { git = "https://github.com/ry-yoshida-dev/DictConfigHandler.git#c4ca83347a870ce5870cb7b6b0e767abe716f26f" }
+version = "0.2.0"
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "dataclass-initializer" },
     { name = "omegaconf" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/DictConfigHandler/releases/download/v0.2.0/dictconfig_handler-0.2.0.tar.gz", hash = "sha256:ff18d15787ba7e2ff50c589c34ce6d3ba5b1d01f977ffe95224c1fa95318f376" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/DictConfigHandler/releases/download/v0.2.0/dictconfig_handler-0.2.0-py3-none-any.whl", hash = "sha256:b0e8d6b530bf68621a8d4c0d0ef407c0329dfe4e8e277cca29e38715f236418c" },
 ]
 
 [[package]]
@@ -135,12 +163,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "dictconfig-handler", git = "https://github.com/ry-yoshida-dev/DictConfigHandler.git" },
+    { name = "dictconfig-handler", specifier = ">=0.2.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "numpy" },
     { name = "opencv-contrib-python" },
-    { name = "opencv-keypoint", git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git" },
-    { name = "opencv-utility", git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git" },
-    { name = "projective", git = "https://github.com/ry-yoshida-dev/Projective.git" },
+    { name = "opencv-keypoint", specifier = ">=0.0.2", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
+    { name = "opencv-utility", specifier = ">=0.0.1", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
+    { name = "projective", specifier = ">=0.0.2", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
 ]
 
 [package.metadata.requires-dev]
@@ -446,20 +474,29 @@ wheels = [
 
 [[package]]
 name = "opencv-keypoint"
-version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/OpenCVKeypoint.git#164aa287a0262e09a98c16b95d14cb776a27aa0e" }
+version = "0.0.2"
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "numpy" },
     { name = "opencv-contrib-python" },
     { name = "opencv-utility" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/OpenCVKeypoint/releases/download/v0.0.2/opencv_keypoint-0.0.2.tar.gz", hash = "sha256:128cc9a827ab7bfb537a87d77829f2323f9be98d2df4baa3df3eef783a14cd4d" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/OpenCVKeypoint/releases/download/v0.0.2/opencv_keypoint-0.0.2-py3-none-any.whl", hash = "sha256:c615937934f2a22ab0a5380fb0f53ffd589fe239b51edb4ebf2364a8f0d7d575" },
 ]
 
 [[package]]
 name = "opencv-utility"
 version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/OpenCVUtility.git#3babcda582948d2f64ad6b973c4ab8bb9fbaedc6" }
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "opencv-contrib-python" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/OpenCVUtility/releases/download/v0.0.1/opencv_utility-0.0.1.tar.gz", hash = "sha256:f0677018fe2560fd127feb8fd09d70c011975a776b0081f69c3f6aa10b043a1f" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/OpenCVUtility/releases/download/v0.0.1/opencv_utility-0.0.1-py3-none-any.whl", hash = "sha256:2d4ced99a517a10acfdac7a0ceaee3c7740d97797952d630ed54b157bc731bd6" },
 ]
 
 [[package]]
@@ -491,12 +528,17 @@ wheels = [
 
 [[package]]
 name = "projective"
-version = "0.0.1"
-source = { git = "https://github.com/ry-yoshida-dev/Projective.git#2b8dd48cdf5c3f03f50397c3fe47fc886922d7c7" }
+version = "0.0.2"
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
+    { name = "array-type" },
     { name = "numpy" },
     { name = "opencv-contrib-python" },
     { name = "opencv-utility" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/Projective/releases/download/v0.0.2/projective-0.0.2.tar.gz", hash = "sha256:eed5ba5eabb1faa0a73b6a6e2b1d57dfce2c41ee64c9bd35c22efa8e68659a36" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/Projective/releases/download/v0.0.2/projective-0.0.2-py3-none-any.whl", hash = "sha256:4e062fbafcc12a796eada9781982353b0db887ac29175cedccea67928db8a5de" },
 ]
 
 [[package]]
