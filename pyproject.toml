@@ -24,7 +24,7 @@ dependencies = [
     "opencv-contrib-python",
     "projective @ git+https://github.com/ry-yoshida-dev/Projective.git@auto-refactoring",
     "opencv-keypoint @ git+https://github.com/ry-yoshida-dev/OpenCVKeypoint.git@auto-refactoring",
-    "opencv-utility @ git+https://github.com/ry-yoshida-dev/OpenCVUtility.git@main",
+    "opencv-utility @ git+https://github.com/ry-yoshida-dev/OpenCVUtility.git@v0.0.1",
     "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@auto-refactoring"
 ]
 
@@ -58,6 +58,12 @@ dev = [
 
 [tool.uv]
 exclude-newer = "7 days"
+# Packages of the owner's own index carry no upload time, so the cooldown would hide them.
+exclude-newer-package = {array-type = false, dataclass-initializer = false}
+
+[[tool.uv.index]]
+name = "ry-yoshida-dev"
+url = "https://ry-yoshida-dev.github.io/python-index/simple/"
 
 [tool.ruff]
 target-version = "py312"
