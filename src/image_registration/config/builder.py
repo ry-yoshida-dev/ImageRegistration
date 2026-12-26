@@ -60,7 +60,7 @@ class RegistratorBuilder:
         KeyError
             If the method key is missing.
         ValueError
-            If the value of the method key is invalid.
+            If the method value is not a string or not a known method.
         """
         method_value = self.handler.get_value(key=ConfigKey.METHOD)
         if not isinstance(method_value, str):
