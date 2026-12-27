@@ -8,5 +8,5 @@ Mapping of each `RegistrationMethod` to its parameter class and `ConfigKey`.
 
 | Component | Description |
 | --------- | ----------- |
-| [`method_with_key.py`](./method_with_key.py) | `MethodWithKey`: a parameter class paired with its config key |
-| [`key_name_resolver.py`](./key_name_resolver.py) | `KeyNameResolver`: resolves a `RegistrationMethod` to its `MethodWithKey` |
+| [`parameter_class_with_key.py`](./parameter_class_with_key.py) | `ParameterClassWithKey`: a parameter class paired with its config key |
+| [`method_config_resolver.py`](./method_config_resolver.py) | `MethodConfigResolver`: resolves a `RegistrationMethod` to its `ParameterClassWithKey` |

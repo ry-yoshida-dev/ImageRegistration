@@ -10,16 +10,16 @@ from ...processors import (
     LucasKanadeRegistrationParameters,
 )
 from ..config_key import ConfigKey
-from .method_with_key import MethodWithKey
+from .parameter_class_with_key import ParameterClassWithKey
 
 
-class KeyNameResolver:
+class MethodConfigResolver:
     """
     Resolve a registration method to its parameter dataclass and config key.
     """
 
     @staticmethod
-    def resolve(method: RegistrationMethod) -> MethodWithKey:
+    def resolve(method: RegistrationMethod) -> ParameterClassWithKey:
         """
         Resolve the parameter dataclass and config key for a registration method.
 
@@ -30,7 +30,7 @@ class KeyNameResolver:
 
         Returns
         -------
-        MethodWithKey
+        ParameterClassWithKey
             Parameter dataclass type and configuration key for ``method``.
 
         Raises
@@ -40,22 +40,22 @@ class KeyNameResolver:
         """
         match method:
             case RegistrationMethod.KP_MATCHING:
-                return MethodWithKey(
+                return ParameterClassWithKey(
                     parameter_cls=KPMatchingRegistrationParameters,
                     config_key=ConfigKey.KP_MATCHING,
                 )
             case RegistrationMethod.ECC:
-                return MethodWithKey(
+                return ParameterClassWithKey(
                     parameter_cls=ECCRegistrationParameters,
                     config_key=ConfigKey.ECC,
                 )
             case RegistrationMethod.FARNEBACK_OPTICAL_FLOW:
-                return MethodWithKey(
+                return ParameterClassWithKey(
                     parameter_cls=FarnebackRegistrationParameters,
                     config_key=ConfigKey.FARNEBACK,
                 )
             case RegistrationMethod.LK_OPTICAL_FLOW:
-                return MethodWithKey(
+                return ParameterClassWithKey(
                     parameter_cls=LucasKanadeRegistrationParameters,
                     config_key=ConfigKey.LUCAS_KANADE,
                 )

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from kp_detection import ShiTomashiParameters
+from kp_detection import ShiTomasiParameters
 from optical_flow import PyrLKParameters
 
 from ...parameter import ImageRegistrationParameters
@@ -21,11 +21,11 @@ class LucasKanadeRegistrationParameters(ImageRegistrationParameters):
         RANSAC threshold for outlier rejection.
     optical_flow_parameters : PyrLKParameters
         Pyramid Lucas-Kanade optical flow parameters.
-    kp_detection_parameters : ShiTomashiParameters
+    kp_detection_parameters : ShiTomasiParameters
         Shi-Tomasi keypoint detector parameters.
     """
 
     optical_flow_parameters: PyrLKParameters = field(default_factory=PyrLKParameters)
-    kp_detection_parameters: ShiTomashiParameters = field(
-        default_factory=ShiTomashiParameters
+    kp_detection_parameters: ShiTomasiParameters = field(
+        default_factory=ShiTomasiParameters
     )

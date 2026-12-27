@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from typing import override
 
 from kp_detection import KPDetector
-from optical_flow import LucasKanadeResult, PyrLKFlow
+from optical_flow import LucasKanadeResult, PyrLKFlowProcessor
 from projective import PerspectiveMatrix
 
 from ...data import RegistratorPreprocessedData
@@ -21,7 +21,7 @@ class LucasKanadeRegistrator(Registrator[LucasKanadeResult]):
     """
 
     registration_params: LucasKanadeRegistrationParameters
-    processor: PyrLKFlow = field(init=False, repr=False)
+    processor: PyrLKFlowProcessor = field(init=False, repr=False)
 
     @property
     @override
@@ -32,7 +32,7 @@ class LucasKanadeRegistrator(Registrator[LucasKanadeResult]):
         self.keypoint_detector: KPDetector | None = (
             self.registration_params.kp_detection_parameters.build_detector()
         )
-        self.processor = PyrLKFlow(
+        self.processor = PyrLKFlowProcessor(
             params=self.registration_params.optical_flow_parameters,
             keypoint_params=self.registration_params.kp_detection_parameters,
         )
