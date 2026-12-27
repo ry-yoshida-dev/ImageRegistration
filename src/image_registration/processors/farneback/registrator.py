@@ -5,7 +5,7 @@ from typing import override
 
 import numpy as np
 from kp_detection import KPDetector
-from optical_flow import FarnebackFlow, FarnebackResult
+from optical_flow import FarnebackFlowProcessor, FarnebackResult
 from projective import PerspectiveMatrix
 
 from ...data import RegistratorPreprocessedData
@@ -22,7 +22,7 @@ class FarnebackRegistrator(Registrator[FarnebackResult]):
     """
 
     registration_params: FarnebackRegistrationParameters
-    processor: FarnebackFlow = field(init=False, repr=False)
+    processor: FarnebackFlowProcessor = field(init=False, repr=False)
 
     @property
     @override
@@ -33,7 +33,7 @@ class FarnebackRegistrator(Registrator[FarnebackResult]):
         self.keypoint_detector: KPDetector | None = (
             self.registration_params.kp_detection_parameters.build_detector()
         )
-        self.processor = FarnebackFlow(
+        self.processor = FarnebackFlowProcessor(
             params=self.registration_params.optical_flow_parameters
         )
         super().__post_init__()

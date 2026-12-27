@@ -23,7 +23,7 @@ dependencies = [
     "numpy",
     "opencv-contrib-python",
     "projective>=0.0.2",
-    "opencv-keypoint>=0.0.2",
+    "opencv-keypoint>=0.1.0",
     "opencv-utility>=0.0.1",
     "dictconfig-handler>=0.2.0"
 ]
