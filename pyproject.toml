@@ -22,9 +22,9 @@ classifiers = [
 dependencies = [
     "numpy",
     "opencv-contrib-python",
-    "projective>=0.0.2",
-    "opencv-keypoint>=0.1.0",
-    "opencv-utility>=0.0.1",
+    "projective>=0.0.3",
+    "opencv-keypoint>=0.1.1",
+    "opencv-utility>=0.0.2",
     "dictconfig-handler>=0.2.0"
 ]
 
