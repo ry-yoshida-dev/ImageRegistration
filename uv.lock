@@ -167,7 +167,7 @@ requires-dist = [
     { name = "numpy" },
     { name = "opencv-contrib-python" },
     { name = "opencv-keypoint", specifier = ">=0.1.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
-    { name = "opencv-utility", specifier = ">=0.0.1", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
+    { name = "opencv-utility", specifier = ">=0.0.2", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "projective", specifier = ">=0.0.2", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
 ]
 
