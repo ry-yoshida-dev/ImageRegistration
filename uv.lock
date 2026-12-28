@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
+exclude-newer = "2026-12-21T07:56:17.281524Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -166,9 +166,9 @@ requires-dist = [
     { name = "dictconfig-handler", specifier = ">=0.2.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "numpy" },
     { name = "opencv-contrib-python" },
-    { name = "opencv-keypoint", specifier = ">=0.1.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
+    { name = "opencv-keypoint", specifier = ">=0.1.1", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "opencv-utility", specifier = ">=0.0.2", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
-    { name = "projective", specifier = ">=0.0.2", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
+    { name = "projective", specifier = ">=0.0.3", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
 ]
 
 [package.metadata.requires-dev]
@@ -474,7 +474,7 @@ wheels = [
 
 [[package]]
 name = "opencv-keypoint"
-version = "0.1.0"
+version = "0.1.1"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "numpy" },
@@ -482,9 +482,9 @@ dependencies = [
     { name = "opencv-utility" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://github.com/ry-yoshida-dev/OpenCVKeypoint/releases/download/v0.1.0/opencv_keypoint-0.1.0.tar.gz", hash = "sha256:f5d151b2bda4ab4ac1d747d57becec278e48451b94fdd5fa915da6fa7a712b58" }
+sdist = { url = "https://github.com/ry-yoshida-dev/OpenCVKeypoint/releases/download/v0.1.1/opencv_keypoint-0.1.1.tar.gz", hash = "sha256:f08ffce920294e732e6942352980386fad600a18bb85549c21bf530f7a27678f" }
 wheels = [
-    { url = "https://github.com/ry-yoshida-dev/OpenCVKeypoint/releases/download/v0.1.0/opencv_keypoint-0.1.0-py3-none-any.whl", hash = "sha256:24d9992f63d029586fa0eb378ba1640d31eab6cc096800e549cf5469bba57bd3" },
+    { url = "https://github.com/ry-yoshida-dev/OpenCVKeypoint/releases/download/v0.1.1/opencv_keypoint-0.1.1-py3-none-any.whl", hash = "sha256:1c4c13786a04fe81390fa634405baf8cbbfc314a9a8064185a16199cf2daa7ed" },
 ]
 
 [[package]]
@@ -528,7 +528,7 @@ wheels = [
 
 [[package]]
 name = "projective"
-version = "0.0.2"
+version = "0.0.3"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "array-type" },
@@ -536,9 +536,9 @@ dependencies = [
     { name = "opencv-contrib-python" },
     { name = "opencv-utility" },
 ]
-sdist = { url = "https://github.com/ry-yoshida-dev/Projective/releases/download/v0.0.2/projective-0.0.2.tar.gz", hash = "sha256:eed5ba5eabb1faa0a73b6a6e2b1d57dfce2c41ee64c9bd35c22efa8e68659a36" }
+sdist = { url = "https://github.com/ry-yoshida-dev/Projective/releases/download/v0.0.3/projective-0.0.3.tar.gz", hash = "sha256:711e2c99c229644e36b3f05989d8f863bcdc8db35231a62070c05076d03b4fe5" }
 wheels = [
-    { url = "https://github.com/ry-yoshida-dev/Projective/releases/download/v0.0.2/projective-0.0.2-py3-none-any.whl", hash = "sha256:4e062fbafcc12a796eada9781982353b0db887ac29175cedccea67928db8a5de" },
+    { url = "https://github.com/ry-yoshida-dev/Projective/releases/download/v0.0.3/projective-0.0.3-py3-none-any.whl", hash = "sha256:721c18432ed29201a924e1cfe914620875c9a0c0685ab93a62a0c7c895c3dd3c" },
 ]
 
 [[package]]
