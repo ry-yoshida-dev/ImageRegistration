@@ -12,7 +12,7 @@ from ..processors import RegistrationMethodParameters
 from ..registrator import Registrator
 from ..types import RegistrationDetailResult, UInt8Image, UInt8Mask
 from .config_key import ConfigKey
-from .utils.key_name_resolver import KeyNameResolver
+from .utils.method_config_resolver import MethodConfigResolver
 
 
 @dataclass
@@ -93,10 +93,10 @@ class RegistratorBuilder:
             Instantiated parameter dataclass for the selected method.
         """
         resolved_method = method if method is not None else self.resolve_method()
-        method_with_key = KeyNameResolver.resolve(resolved_method)
+        parameter_class_with_key = MethodConfigResolver.resolve(resolved_method)
         return self.handler.build_dataclass(
-            cls_=method_with_key.parameter_cls,
-            key=method_with_key.config_key,
+            cls_=parameter_class_with_key.parameter_cls,
+            key=parameter_class_with_key.config_key,
             is_empty_allowed=is_empty_allowed,
         )
 

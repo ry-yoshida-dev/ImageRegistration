@@ -9,7 +9,7 @@ from ..config_key import ConfigKey
 
 
 @dataclass(frozen=True)
-class MethodWithKey:
+class ParameterClassWithKey:
     """
     Parameter dataclass paired with its DictConfig key path.
 
