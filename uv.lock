@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-22T23:15:17.886209Z"
+exclude-newer = "2026-12-23T14:53:07.936888Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
@@ -528,7 +528,7 @@ wheels = [
 
 [[package]]
 name = "projective"
-version = "0.0.3"
+version = "0.0.4"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
 dependencies = [
     { name = "array-type" },
@@ -536,9 +536,9 @@ dependencies = [
     { name = "opencv-contrib-python" },
     { name = "opencv-utility" },
 ]
-sdist = { url = "https://github.com/ry-yoshida-dev/Projective/releases/download/v0.0.3/projective-0.0.3.tar.gz", hash = "sha256:711e2c99c229644e36b3f05989d8f863bcdc8db35231a62070c05076d03b4fe5" }
+sdist = { url = "https://github.com/ry-yoshida-dev/Projective/releases/download/v0.0.4/projective-0.0.4.tar.gz", hash = "sha256:352d226e72e28a7e8012d1649980da74025006ecf83f7d6dfebe28c130c4a594" }
 wheels = [
-    { url = "https://github.com/ry-yoshida-dev/Projective/releases/download/v0.0.3/projective-0.0.3-py3-none-any.whl", hash = "sha256:721c18432ed29201a924e1cfe914620875c9a0c0685ab93a62a0c7c895c3dd3c" },
+    { url = "https://github.com/ry-yoshida-dev/Projective/releases/download/v0.0.4/projective-0.0.4-py3-none-any.whl", hash = "sha256:644e389a3bf87890947ee8978380c502274f67978cd5b891243a64d0355965cf" },
 ]
 
 [[package]]
