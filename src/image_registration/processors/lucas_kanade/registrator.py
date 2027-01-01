@@ -39,16 +39,6 @@ class LucasKanadeRegistrator(Registrator[SparseFlowResult]):
         super().__post_init__()
 
     @override
-    def create_combined_mask(
-        self,
-        target_mask: UInt8Mask | None,
-        source_mask: UInt8Mask | None,
-    ) -> UInt8Mask | None:
-        if target_mask is None or source_mask is None:
-            return None
-        return source_mask
-
-    @override
     def compute_motion_matrix(
         self,
         target_data: RegistratorPreprocessedData,

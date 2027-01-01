@@ -96,6 +96,55 @@ def test_ecc_uses_the_masks_of_both_images(
     assert_affine_matrix_close(motion_matrix, STILL, tolerance=0.05)
 
 
+@pytest.mark.parametrize("is_source_masked", [True, False])
+def test_ecc_uses_the_mask_of_one_image_alone(
+    source_image: UInt8Image,
+    image_size: tuple[int, int],
+    half_moved_image: UInt8Image,
+    is_source_masked: bool,
+) -> None:
+    """An image without a mask should be allowed everywhere."""
+    mask: UInt8Mask = np.zeros_like(source_image)
+    mask[:, : image_size[1] // 2 - 20] = 255
+    registrator = RegistrationMethod.ECC.build_registrator(
+        source_image=source_image,
+        registration_params=ECCRegistrationParameters(transform_type=AFFINE),
+        source_mask=mask if is_source_masked else None,
+    )
+    motion_matrix, _ = registrator.run_registration_pipeline(
+        half_moved_image, target_mask=None if is_source_masked else mask
+    )
+    assert_affine_matrix_close(motion_matrix, STILL, tolerance=0.05)
+
+
+@pytest.mark.parametrize(
+    ("method", "registration_params"),
+    [
+        (RegistrationMethod.ECC, ECCRegistrationParameters()),
+        (RegistrationMethod.KP_MATCHING, KPMatchingRegistrationParameters()),
+        (RegistrationMethod.FARNEBACK_OPTICAL_FLOW, FarnebackRegistrationParameters()),
+        (RegistrationMethod.LK_OPTICAL_FLOW, LucasKanadeRegistrationParameters()),
+    ],
+)
+def test_masks_combine_to_the_pixels_every_given_mask_allows(
+    source_image: UInt8Image,
+    method: RegistrationMethod,
+    registration_params: RegistrationMethodParameters,
+) -> None:
+    """A missing mask should not restrict the other one."""
+    registrator = method.build_registrator(
+        source_image=source_image,
+        registration_params=registration_params,
+    )
+    left: UInt8Mask = np.array([[255, 255, 0, 0]], dtype=np.uint8)
+    inner: UInt8Mask = np.array([[0, 255, 255, 0]], dtype=np.uint8)
+    combine = registrator.create_combined_mask
+    assert combine(None, None) is None
+    np.testing.assert_array_equal(combine(left, None), left)
+    np.testing.assert_array_equal(combine(None, inner), inner)
+    np.testing.assert_array_equal(combine(left, inner), [[0, 255, 0, 0]])
+
+
 @pytest.mark.parametrize(
     ("method", "registration_params"),
     [

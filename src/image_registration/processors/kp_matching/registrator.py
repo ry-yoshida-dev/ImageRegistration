@@ -37,16 +37,6 @@ class KPMatchingRegistrator(Registrator[MatchedDetections]):
         super().__post_init__()
 
     @override
-    def create_combined_mask(
-        self,
-        target_mask: UInt8Mask | None,
-        source_mask: UInt8Mask | None,
-    ) -> UInt8Mask | None:
-        if target_mask is None or source_mask is None:
-            return None
-        return target_mask & source_mask
-
-    @override
     def compute_motion_matrix(
         self,
         target_data: RegistratorPreprocessedData,
@@ -62,6 +52,7 @@ class KPMatchingRegistrator(Registrator[MatchedDetections]):
             Preprocessed target image data.
         combined_mask : UInt8Mask | None
             Unused for keypoint matching; kept for interface compatibility.
+            The mask of each image already restricts its keypoints.
         initial_motion_matrix : PerspectiveMatrix | None
             Unused for keypoint matching; kept for interface compatibility.
 

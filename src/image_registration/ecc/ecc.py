@@ -52,7 +52,7 @@ class ECCProcessor:
         previous_motion_matrix : PerspectiveMatrix | None
             Optional initial motion matrix in original image coordinates.
         mask : UInt8Mask | None
-            Optional mask restricting the registration region.
+            Optional mask of the pixels of ``target_image`` to align.
 
         Returns
         -------

@@ -107,7 +107,8 @@ class Registrator[DetailResultT](ABC):
         target_image : UInt8Image
             Target image to register against the source.
         target_mask : UInt8Mask | None
-            Optional mask for the target image.
+            Optional mask for the target image. The optical flow methods follow
+            keypoints of the source image, which only the source mask restricts.
         initial_motion_matrix : PerspectiveMatrix | None
             Optional initial motion matrix in original image coordinates.
 
@@ -131,7 +132,6 @@ class Registrator[DetailResultT](ABC):
             initial_motion_matrix=initial_motion_matrix,
         )
 
-    @abstractmethod
     def create_combined_mask(
         self,
         target_mask: UInt8Mask | None,
@@ -139,7 +139,27 @@ class Registrator[DetailResultT](ABC):
     ) -> UInt8Mask | None:
         """
         Create a combined mask from the target mask and the source mask.
+
+        The combined mask selects pixels of the target image. The source mask is read at
+        the same pixel positions, without moving it by the motion between the images.
+
+        Parameters
+        ----------
+        target_mask : UInt8Mask | None
+            Mask for the target image, or ``None`` to allow every pixel of it.
+        source_mask : UInt8Mask | None
+            Mask for the source image, or ``None`` to allow every pixel of it.
+
+        Returns
+        -------
+        UInt8Mask | None
+            Pixels that both masks allow, or ``None`` when neither mask is given.
         """
+        if target_mask is None:
+            return source_mask
+        if source_mask is None:
+            return target_mask
+        return target_mask & source_mask
 
     @abstractmethod
     def compute_motion_matrix(
@@ -156,7 +176,8 @@ class Registrator[DetailResultT](ABC):
         target_data : RegistratorPreprocessedData
             Preprocessed target image data.
         combined_mask : UInt8Mask | None
-            Optional combined mask aligned with ``target_data.image``.
+            Optional mask of the pixels of ``target_data.image`` to use, as
+            ``create_combined_mask`` returns it.
         initial_motion_matrix : PerspectiveMatrix | None
             Optional initial motion matrix in original image coordinates.
 

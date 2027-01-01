@@ -44,16 +44,6 @@ class ECCRegistrator(Registrator[ECCResult]):
         return self.registration_params
 
     @override
-    def create_combined_mask(
-        self,
-        target_mask: UInt8Mask | None,
-        source_mask: UInt8Mask | None,
-    ) -> UInt8Mask | None:
-        if target_mask is None or source_mask is None:
-            return None
-        return target_mask & source_mask
-
-    @override
     def compute_motion_matrix(
         self,
         target_data: RegistratorPreprocessedData,
