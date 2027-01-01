@@ -3,9 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import override
 
-import cv2
-import numpy as np
-from kp_detection import DetectionResultUnion
+from image_keypoint import DetectionResult
 
 from .types import UInt8Image, UInt8Mask
 
@@ -19,20 +17,15 @@ class RegistratorPreprocessedData:
     ----------
     image : UInt8Image
         Grayscale image in original image coordinates.
-    keypoints : list[cv2.KeyPoint]
-        Detected keypoints in original image coordinates.
-    descriptors : np.ndarray
-        Descriptor matrix aligned with ``keypoints``.
-    detection_result : DetectionResultUnion | None
-        Full keypoint detection result when a detector is configured.
+    detection_result : DetectionResult | None
+        Keypoints in original image coordinates and their descriptors, or ``None`` when
+        the method detects no keypoints.
     mask : UInt8Mask | None
         Optional mask aligned with ``image``.
     """
 
     image: UInt8Image
-    keypoints: list[cv2.KeyPoint]
-    descriptors: np.ndarray
-    detection_result: DetectionResultUnion | None = None
+    detection_result: DetectionResult | None = None
     mask: UInt8Mask | None = None
 
     @override
@@ -41,7 +34,6 @@ class RegistratorPreprocessedData:
         return (
             "RegistratorPreprocessedData("
             + f"image.shape={self.image.shape}, "
-            + f"keypoints.length={len(self.keypoints)}, "
-            + f"descriptors.shape={self.descriptors.shape}, "
+            + f"detection_result={self.detection_result}, "
             + f"mask.shape={mask_shape})"
         )

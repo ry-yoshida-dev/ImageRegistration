@@ -29,9 +29,10 @@ def test_preprocess_detects_keypoints_for_kp_matching(
         source_image=source_image,
         registration_params=KPMatchingRegistrationParameters(),
     )
-    assert len(registrator.source_data.keypoints) > 0
-    assert registrator.source_data.descriptors.size > 0
-    assert registrator.source_data.detection_result is not None
+    detection_result = registrator.source_data.detection_result
+    assert detection_result is not None
+    assert detection_result.keypoints.count > 0
+    assert detection_result.descriptors is not None
 
 
 def test_preprocess_keeps_grayscale_image_unchanged(

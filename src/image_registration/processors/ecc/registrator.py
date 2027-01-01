@@ -3,7 +3,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import override
 
-from kp_detection import KPDetector
 from projective import PerspectiveMatrix
 
 from ...data import RegistratorPreprocessedData
@@ -31,7 +30,6 @@ class ECCRegistrator(Registrator[ECCResult]):
     processor: ECCProcessor = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
-        self.keypoint_detector: KPDetector | None = None
         self.processor = ECCProcessor(
             params=replace(
                 self.registration_params.ecc_parameters,

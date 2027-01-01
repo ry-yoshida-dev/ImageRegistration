@@ -7,16 +7,24 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-23T14:53:10.719938Z"
+exclude-newer = "2026-12-25T02:41:21.040139Z"
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
+handedness-rotation = false
 dataclass-initializer = false
-dictconfig-handler = false
+image-keypoint = false
+image-tools = false
 opencv-utility = false
-array-type = false
-opencv-keypoint = false
+dictconfig-handler = false
+image-container = false
+parameter-validator = false
+geometry = false
 projective = false
+units = false
+cartesian-axis-3d = false
+array-type = false
+rotation = false
 
 [[package]]
 name = "array-type"
@@ -141,14 +149,30 @@ wheels = [
 ]
 
 [[package]]
+name = "image-keypoint"
+version = "0.5.0"
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
+dependencies = [
+    { name = "array-type" },
+    { name = "dataclass-initializer" },
+    { name = "numpy" },
+    { name = "opencv-contrib-python" },
+    { name = "parameter-validator" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/ImageKeypoint/releases/download/v0.5.0/image_keypoint-0.5.0.tar.gz", hash = "sha256:52c266ef020ebabeb782a054035d620d58e627ef676e39a81635c8f2f91accab" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/ImageKeypoint/releases/download/v0.5.0/image_keypoint-0.5.0-py3-none-any.whl", hash = "sha256:73d4ee9fa66cebaf1d3a3bf5f224fe1e477770dbcfb86f019f3f7abed59ddb27" },
+]
+
+[[package]]
 name = "image-registration"
 version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "dictconfig-handler" },
+    { name = "image-keypoint" },
     { name = "numpy" },
     { name = "opencv-contrib-python" },
-    { name = "opencv-keypoint" },
     { name = "opencv-utility" },
     { name = "projective" },
 ]
@@ -164,9 +188,9 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "dictconfig-handler", specifier = ">=0.2.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
+    { name = "image-keypoint", specifier = ">=0.5.0", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "numpy" },
     { name = "opencv-contrib-python" },
-    { name = "opencv-keypoint", specifier = ">=0.1.1", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "opencv-utility", specifier = ">=0.0.2", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
     { name = "projective", specifier = ">=0.0.3", index = "https://ry-yoshida-dev.github.io/python-index/simple/" },
 ]
@@ -473,21 +497,6 @@ wheels = [
 ]
 
 [[package]]
-name = "opencv-keypoint"
-version = "0.1.1"
-source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
-dependencies = [
-    { name = "numpy" },
-    { name = "opencv-contrib-python" },
-    { name = "opencv-utility" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://github.com/ry-yoshida-dev/OpenCVKeypoint/releases/download/v0.1.1/opencv_keypoint-0.1.1.tar.gz", hash = "sha256:f08ffce920294e732e6942352980386fad600a18bb85549c21bf530f7a27678f" }
-wheels = [
-    { url = "https://github.com/ry-yoshida-dev/OpenCVKeypoint/releases/download/v0.1.1/opencv_keypoint-0.1.1-py3-none-any.whl", hash = "sha256:1c4c13786a04fe81390fa634405baf8cbbfc314a9a8064185a16199cf2daa7ed" },
-]
-
-[[package]]
 name = "opencv-utility"
 version = "0.0.2"
 source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
@@ -506,6 +515,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz", hash = "sha256:94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79", size = 313412, upload-time = "2026-08-04T18:15:28.737Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl", hash = "sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c", size = 129956, upload-time = "2026-08-04T18:15:27.159Z" },
+]
+
+[[package]]
+name = "parameter-validator"
+version = "0.1.0"
+source = { registry = "https://ry-yoshida-dev.github.io/python-index/simple/" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://github.com/ry-yoshida-dev/ParameterValidator/releases/download/v0.1.0/parameter_validator-0.1.0.tar.gz", hash = "sha256:841d028812c52c35234b786ed6593aa0bc197d8b73e34196a4b568b0870aadaf" }
+wheels = [
+    { url = "https://github.com/ry-yoshida-dev/ParameterValidator/releases/download/v0.1.0/parameter_validator-0.1.0-py3-none-any.whl", hash = "sha256:c000ad872450c5023e2798da437686bb8243fe5c1041642b1bbd75aa66986846" },
 ]
 
 [[package]]

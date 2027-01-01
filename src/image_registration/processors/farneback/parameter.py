@@ -2,8 +2,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from kp_detection import ShiTomasiParameters
-from optical_flow import FarnebackParameters
+from image_keypoint import (
+    DetectionMethod,
+    DetectionMethodConfig,
+    FarnebackParameters,
+)
 
 from ...parameter import ImageRegistrationParameters
 
@@ -21,13 +24,15 @@ class FarnebackRegistrationParameters(ImageRegistrationParameters):
         RANSAC threshold for outlier rejection.
     optical_flow_parameters : FarnebackParameters
         Farneback dense optical flow parameters.
-    kp_detection_parameters : ShiTomasiParameters
-        Shi-Tomasi keypoint detector parameters.
+    kp_detection_parameters : DetectionMethodConfig
+        Detection method of the keypoints at which the flow is read, and its parameters.
     """
 
     optical_flow_parameters: FarnebackParameters = field(
         default_factory=FarnebackParameters
     )
-    kp_detection_parameters: ShiTomasiParameters = field(
-        default_factory=ShiTomasiParameters
+    kp_detection_parameters: DetectionMethodConfig = field(
+        default_factory=lambda: DetectionMethodConfig(
+            DetectionMethod.SHI_TOMASI, {"max_keypoints": 1000}
+        )
     )

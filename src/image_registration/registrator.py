@@ -5,8 +5,7 @@ from dataclasses import dataclass, field
 from typing import TypeVar, cast
 
 import cv2
-import numpy as np
-from kp_detection import DetectionResultUnion, KPDetector
+from image_keypoint import DetectionResult, KeypointDetector
 from projective import (
     PerspectiveMatrix,
     register_perspective_matrix,
@@ -27,7 +26,7 @@ class Registrator[DetailResultT](ABC):
 
     source_image: UInt8Image
     source_mask: UInt8Mask | None = None
-    keypoint_detector: KPDetector | None = field(default=None, init=False)
+    keypoint_detector: KeypointDetector | None = field(default=None, init=False)
     source_data: RegistratorPreprocessedData = field(init=False, repr=False)
     motion_matrix: PerspectiveMatrix = field(init=False, repr=False)
     previous_motion_matrix: PerspectiveMatrix = field(init=False, repr=False)
@@ -59,8 +58,8 @@ class Registrator[DetailResultT](ABC):
         """
         Convert an input image to grayscale and detect keypoints.
 
-        Image rescaling is delegated to downstream packages such as
-        ``kp_detection`` and ``optical_flow`` via their ``scale_factor`` fields.
+        Image rescaling is delegated to ``image_keypoint`` via the ``scale_factor`` of
+        its parameters.
 
         Parameters
         ----------
@@ -72,7 +71,7 @@ class Registrator[DetailResultT](ABC):
         Returns
         -------
         RegistratorPreprocessedData
-            Grayscale image, keypoints, descriptors, and optional mask.
+            Grayscale image, detected keypoints, and optional mask.
         """
         grayscale_image: UInt8Image = cast(
             UInt8Image,
@@ -83,26 +82,13 @@ class Registrator[DetailResultT](ABC):
             ),
         )
 
-        detection_result: DetectionResultUnion | None = None
-        if self.keypoint_detector is None:
-            keypoints: list[cv2.KeyPoint] = []
-            descriptors = np.array([])
-        else:
-            detection_result = self.keypoint_detector.detect(
-                grayscale_image,
-                mask=mask,
-            )
-            keypoints = list(detection_result.keypoints)
-            descriptors = (
-                detection_result.descriptors
-                if detection_result.descriptors is not None
-                else np.array([])
-            )
-
+        detection_result: DetectionResult | None = (
+            None
+            if self.keypoint_detector is None
+            else self.keypoint_detector.detect(grayscale_image, mask=mask)
+        )
         return RegistratorPreprocessedData(
             image=grayscale_image,
-            keypoints=keypoints,
-            descriptors=descriptors,
             detection_result=detection_result,
             mask=mask,
         )

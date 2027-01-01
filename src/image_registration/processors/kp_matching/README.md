@@ -2,7 +2,7 @@
 
 ## Overview
 
-Keypoint-matching image registration built on the external `kp_detection` and `kp_matching` packages.
+Keypoint-matching image registration built on [ImageKeypoint](https://github.com/ry-yoshida-dev/ImageKeypoint).
 
 ## Components
 
@@ -14,22 +14,19 @@ Keypoint-matching image registration built on the external `kp_detection` and `k
 ## Examples
 
 ```python
-from kp_detection import KPDetectionMethod, KPDetectionParameters
-from kp_matching import KPMatchCommonParameters, KPMatchingParameters
+from image_keypoint import DetectionMethod, DetectionMethodConfig, MatchingParameters
+
 from image_registration import (
     KPMatchingRegistrationParameters,
     RegistrationMethod,
 )
 
 registration_params = KPMatchingRegistrationParameters(
-    kp_detection_parameters=KPDetectionParameters(
-        method=KPDetectionMethod.SIFT,
-        scale_factor=0.25,
+    kp_detection_parameters=DetectionMethodConfig(
+        DetectionMethod.ORB, {"scale_factor": 0.25}
     ),
-    kp_matching_parameters=KPMatchingParameters(
-        common_params=KPMatchCommonParameters(
-            detection_method=KPDetectionMethod.SIFT,
-        ),
+    kp_matching_parameters=MatchingParameters(
+        descriptor_kind=DetectionMethod.ORB.descriptor_kind
     ),
 )
 registrator = RegistrationMethod.KP_MATCHING.build_registrator(
