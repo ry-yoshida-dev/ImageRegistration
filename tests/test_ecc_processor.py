@@ -122,3 +122,14 @@ def test_ecc_processor_scales_the_mask_with_the_images(
 
     with pytest.raises(ValueError, match="mask must be a 2D array"):
         _ = processor.run(source_image, target, mask=np.dstack([mask, mask]))
+
+
+@pytest.mark.parametrize("shape", [(64, 1), (1, 64)])
+def test_ecc_processor_refuses_to_shrink_a_side_to_nothing(
+    shape: tuple[int, int],
+) -> None:
+    """Both sides must keep at least one pixel after scaling."""
+    image = np.zeros(shape, dtype=np.uint8)
+    processor = ECCProcessor(params=ECCParameters(scale_factor=0.5))
+    with pytest.raises(ValueError, match="produces invalid size"):
+        _ = processor.run(image, image)

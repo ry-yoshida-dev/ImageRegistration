@@ -123,3 +123,23 @@ def test_registrator_builder_refuses_a_method_that_is_not_text() -> None:
     builder = RegistratorBuilder.from_config(OmegaConf.create({"method": 3}))
     with pytest.raises(ValueError, match="must be a string, got int"):
         _ = builder.resolve_method()
+
+
+@pytest.mark.parametrize("method", list(RegistrationMethod))
+def test_registrator_builder_builds_every_method(
+    method: RegistrationMethod, source_image: UInt8Image
+) -> None:
+    """Each method should read its own section and align an image with itself."""
+    cfg = OmegaConf.create(
+        {
+            "method": method.value,
+            method.value: {
+                "transform_type": AFFINE_TRANSFORM_TYPE.value,
+                "ransac_th": 1.5,
+            },
+        }
+    )
+    registrator = RegistratorBuilder.from_config(cfg).build(source_image=source_image)
+    assert registrator.params.ransac_th == 1.5
+    motion_matrix, _ = registrator.run_registration_pipeline(source_image)
+    assert_affine_matrix_close(motion_matrix, np.eye(2, 3), tolerance=0.05)
