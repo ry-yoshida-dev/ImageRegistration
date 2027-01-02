@@ -2,8 +2,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from kp_detection import ShiTomasiParameters
-from optical_flow import PyrLKParameters
+from image_keypoint import (
+    DetectionMethod,
+    DetectionMethodConfig,
+    SparseFlowParameters,
+)
 
 from ...parameter import ImageRegistrationParameters
 
@@ -19,13 +22,15 @@ class LucasKanadeRegistrationParameters(ImageRegistrationParameters):
         Type of transformation to apply.
     ransac_th : float
         RANSAC threshold for outlier rejection.
-    optical_flow_parameters : PyrLKParameters
-        Pyramid Lucas-Kanade optical flow parameters.
-    kp_detection_parameters : ShiTomasiParameters
-        Shi-Tomasi keypoint detector parameters.
+    optical_flow_parameters : SparseFlowParameters
+        Sparse optical flow parameters. Their ``detection`` is the detection method of
+        the tracked keypoints.
     """
 
-    optical_flow_parameters: PyrLKParameters = field(default_factory=PyrLKParameters)
-    kp_detection_parameters: ShiTomasiParameters = field(
-        default_factory=ShiTomasiParameters
+    optical_flow_parameters: SparseFlowParameters = field(
+        default_factory=lambda: SparseFlowParameters(
+            detection=DetectionMethodConfig(
+                DetectionMethod.SHI_TOMASI, {"max_keypoints": 1000}
+            )
+        )
     )

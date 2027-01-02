@@ -48,6 +48,14 @@ for frame in frames[1:]:
     motion_matrix, detail_result = sequential.update(frame)
 ```
 
+Masks restrict the registration to the non-zero pixels of an image; an image without a mask is used everywhere.
+
+| Method | `source_mask` | `target_mask` |
+| ------ | ------------- | ------------- |
+| ECC | Aligned region, read at the same pixel positions in the target | Aligned region |
+| Keypoint matching | Keypoints of the source | Keypoints of the target |
+| Optical flow | Keypoints of the source | No effect |
+
 A registrator can also be built from an OmegaConf DictConfig; see [config](src/image_registration/config/README.md).
 
 ```python

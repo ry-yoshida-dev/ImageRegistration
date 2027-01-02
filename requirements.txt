@@ -1,4 +1,4 @@
 projective @ git+https://github.com/ry-yoshida-dev/Projective.git@auto-refactoring
-opencv-keypoint @ git+https://github.com/ry-yoshida-dev/OpenCVKeypoint.git@auto-refactoring
+image-keypoint @ git+https://github.com/ry-yoshida-dev/ImageKeypoint.git@v0.7.0
 opencv-utility @ git+https://github.com/ry-yoshida-dev/OpenCVUtility.git@auto-refactoring
 dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@auto-refactoring

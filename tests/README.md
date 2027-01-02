@@ -15,5 +15,6 @@ Pytest suite for `image_registration`.
 | [`test_config_builder.py`](./test_config_builder.py) | `RegistratorBuilder` DictConfig deserialization and construction |
 | [`test_preprocess.py`](./test_preprocess.py) | Image preprocessing behavior |
 | [`test_registration_affine.py`](./test_registration_affine.py) | End-to-end affine registration for all methods |
+| [`test_source_mask.py`](./test_source_mask.py) | Masks choosing between two motions, and sources without keypoints |
 | [`test_sequential.py`](./test_sequential.py) | `SequentialImageRegistrator` state management |
-| [`test_ecc_processor.py`](./test_ecc_processor.py) | Low-level ECC processor edge cases |
+| [`test_ecc_processor.py`](./test_ecc_processor.py) | Low-level ECC processor: scaling, masks and edge cases |

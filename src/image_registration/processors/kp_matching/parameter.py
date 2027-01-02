@@ -2,12 +2,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from kp_detection import KPDetectionMethod, KPDetectionParameters
-from kp_matching import KPMatchCommonParameters, KPMatchingParameters
+from image_keypoint import (
+    DetectionMethod,
+    DetectionMethodConfig,
+    MatchingParameters,
+)
 
 from ...parameter import ImageRegistrationParameters
 
-DEFAULT_DETECTION_METHOD = KPDetectionMethod.SIFT
+DEFAULT_DETECTION_METHOD: DetectionMethod = DetectionMethod.SIFT
 
 
 @dataclass
@@ -21,32 +24,18 @@ class KPMatchingRegistrationParameters(ImageRegistrationParameters):
         Type of transformation to apply.
     ransac_th : float
         RANSAC threshold for outlier rejection.
-    kp_matching_parameters : KPMatchingParameters
-        Keypoint matcher parameters.
-    kp_detection_parameters : KPDetectionParameters
-        Keypoint detector parameters used during preprocessing.
+    kp_matching_parameters : MatchingParameters
+        Keypoint matcher parameters. Their ``descriptor_kind`` must be the one the
+        detector computes.
+    kp_detection_parameters : DetectionMethodConfig
+        Keypoint detection method used during preprocessing, and its parameters.
     """
 
-    kp_matching_parameters: KPMatchingParameters = field(
-        default_factory=lambda: KPMatchingParameters(
-            common_params=KPMatchCommonParameters(
-                detection_method=DEFAULT_DETECTION_METHOD,
-            ),
+    kp_matching_parameters: MatchingParameters = field(
+        default_factory=lambda: MatchingParameters(
+            descriptor_kind=DEFAULT_DETECTION_METHOD.descriptor_kind,
         ),
     )
-    kp_detection_parameters: KPDetectionParameters = field(
-        default_factory=lambda: KPDetectionParameters(method=DEFAULT_DETECTION_METHOD),
+    kp_detection_parameters: DetectionMethodConfig = field(
+        default_factory=lambda: DetectionMethodConfig(DEFAULT_DETECTION_METHOD),
     )
-
-    def __post_init__(self) -> None:
-        super().__post_init__()
-        if (
-            self.kp_matching_parameters.common_params.detection_method
-            != self.kp_detection_parameters.method
-        ):
-            raise ValueError(
-                "kp_matching_parameters.common_params.detection_method must match "
-                + "kp_detection_parameters.method: "
-                + f"{self.kp_matching_parameters.common_params.detection_method.value} != "
-                + f"{self.kp_detection_parameters.method.value}"
-            )

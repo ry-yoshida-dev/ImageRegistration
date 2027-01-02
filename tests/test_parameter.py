@@ -1,10 +1,18 @@
 from __future__ import annotations
 
 import pytest
-from kp_detection import KPDetectionMethod, KPDetectionParameters
-from kp_matching import KPMatchCommonParameters, KPMatchingParameters
+from image_keypoint import (
+    DescriptorKind,
+    DetectionMethod,
+    DetectionMethodConfig,
+    MatchingParameters,
+)
 
-from image_registration import ImageRegistrationParameters
+from image_registration import (
+    ImageRegistrationParameters,
+    RegistrationMethod,
+    UInt8Image,
+)
 from image_registration.ecc import ECCParameters
 from image_registration.processors import KPMatchingRegistrationParameters
 
@@ -21,14 +29,18 @@ def test_ecc_parameters_reject_non_positive_scale_factor() -> None:
         _ = ECCParameters(scale_factor=0.0)
 
 
-def test_kp_matching_parameters_reject_mismatched_detection_methods() -> None:
-    """Detector and matcher detection methods must stay aligned."""
-    with pytest.raises(ValueError, match="detection_method must match"):
-        _ = KPMatchingRegistrationParameters(
-            kp_matching_parameters=KPMatchingParameters(
-                common_params=KPMatchCommonParameters(
-                    detection_method=KPDetectionMethod.SIFT,
-                ),
+def test_kp_matching_refuses_descriptors_of_another_kind(
+    source_image: UInt8Image,
+) -> None:
+    """The matcher must be configured for the descriptors the detector computes."""
+    registrator = RegistrationMethod.KP_MATCHING.build_registrator(
+        source_image=source_image,
+        registration_params=KPMatchingRegistrationParameters(
+            kp_matching_parameters=MatchingParameters(
+                descriptor_kind=DescriptorKind.FLOAT
             ),
-            kp_detection_parameters=KPDetectionParameters(method=KPDetectionMethod.ORB),
-        )
+            kp_detection_parameters=DetectionMethodConfig(DetectionMethod.ORB),
+        ),
+    )
+    with pytest.raises(ValueError, match="configured for"):
+        _ = registrator.run_registration_pipeline(source_image)

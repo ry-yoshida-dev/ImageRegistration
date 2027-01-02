@@ -5,8 +5,7 @@ from dataclasses import dataclass, field
 from typing import TypeVar, cast
 
 import cv2
-import numpy as np
-from kp_detection import DetectionResultUnion, KPDetector
+from image_keypoint import DetectionResult, KeypointDetector
 from projective import (
     PerspectiveMatrix,
     register_perspective_matrix,
@@ -27,7 +26,7 @@ class Registrator[DetailResultT](ABC):
 
     source_image: UInt8Image
     source_mask: UInt8Mask | None = None
-    keypoint_detector: KPDetector | None = field(default=None, init=False)
+    keypoint_detector: KeypointDetector | None = field(default=None, init=False)
     source_data: RegistratorPreprocessedData = field(init=False, repr=False)
     motion_matrix: PerspectiveMatrix = field(init=False, repr=False)
     previous_motion_matrix: PerspectiveMatrix = field(init=False, repr=False)
@@ -59,8 +58,8 @@ class Registrator[DetailResultT](ABC):
         """
         Convert an input image to grayscale and detect keypoints.
 
-        Image rescaling is delegated to downstream packages such as
-        ``kp_detection`` and ``optical_flow`` via their ``scale_factor`` fields.
+        Image rescaling is delegated to ``image_keypoint`` via the ``scale_factor`` of
+        its parameters.
 
         Parameters
         ----------
@@ -72,7 +71,7 @@ class Registrator[DetailResultT](ABC):
         Returns
         -------
         RegistratorPreprocessedData
-            Grayscale image, keypoints, descriptors, and optional mask.
+            Grayscale image, detected keypoints, and optional mask.
         """
         grayscale_image: UInt8Image = cast(
             UInt8Image,
@@ -83,26 +82,13 @@ class Registrator[DetailResultT](ABC):
             ),
         )
 
-        detection_result: DetectionResultUnion | None = None
-        if self.keypoint_detector is None:
-            keypoints: list[cv2.KeyPoint] = []
-            descriptors = np.array([])
-        else:
-            detection_result = self.keypoint_detector.detect(
-                grayscale_image,
-                mask=mask,
-            )
-            keypoints = list(detection_result.keypoints)
-            descriptors = (
-                detection_result.descriptors
-                if detection_result.descriptors is not None
-                else np.array([])
-            )
-
+        detection_result: DetectionResult | None = (
+            None
+            if self.keypoint_detector is None
+            else self.keypoint_detector.detect(grayscale_image, mask=mask)
+        )
         return RegistratorPreprocessedData(
             image=grayscale_image,
-            keypoints=keypoints,
-            descriptors=descriptors,
             detection_result=detection_result,
             mask=mask,
         )
@@ -121,7 +107,8 @@ class Registrator[DetailResultT](ABC):
         target_image : UInt8Image
             Target image to register against the source.
         target_mask : UInt8Mask | None
-            Optional mask for the target image.
+            Optional mask for the target image. The optical flow methods follow
+            keypoints of the source image, which only the source mask restricts.
         initial_motion_matrix : PerspectiveMatrix | None
             Optional initial motion matrix in original image coordinates.
 
@@ -145,7 +132,6 @@ class Registrator[DetailResultT](ABC):
             initial_motion_matrix=initial_motion_matrix,
         )
 
-    @abstractmethod
     def create_combined_mask(
         self,
         target_mask: UInt8Mask | None,
@@ -153,7 +139,27 @@ class Registrator[DetailResultT](ABC):
     ) -> UInt8Mask | None:
         """
         Create a combined mask from the target mask and the source mask.
+
+        The combined mask selects pixels of the target image. The source mask is read at
+        the same pixel positions, without moving it by the motion between the images.
+
+        Parameters
+        ----------
+        target_mask : UInt8Mask | None
+            Mask for the target image, or ``None`` to allow every pixel of it.
+        source_mask : UInt8Mask | None
+            Mask for the source image, or ``None`` to allow every pixel of it.
+
+        Returns
+        -------
+        UInt8Mask | None
+            Pixels that both masks allow, or ``None`` when neither mask is given.
         """
+        if target_mask is None:
+            return source_mask
+        if source_mask is None:
+            return target_mask
+        return target_mask & source_mask
 
     @abstractmethod
     def compute_motion_matrix(
@@ -170,7 +176,8 @@ class Registrator[DetailResultT](ABC):
         target_data : RegistratorPreprocessedData
             Preprocessed target image data.
         combined_mask : UInt8Mask | None
-            Optional combined mask aligned with ``target_data.image``.
+            Optional mask of the pixels of ``target_data.image`` to use, as
+            ``create_combined_mask`` returns it.
         initial_motion_matrix : PerspectiveMatrix | None
             Optional initial motion matrix in original image coordinates.
 
